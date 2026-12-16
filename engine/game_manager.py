@@ -308,7 +308,9 @@ class GameManager:
                 rec = await self._apply(move, "engine")
                 g.waiting_since = None
                 await self.emit("opponent_move", self.report(rec))
-                await self._check_over()
+                if not await self._check_over() and rec.get("classification") in ("mistake", "blunder"):
+                    await self._comment("coach", "Your opponent just made a mistake. Look for checks, captures "
+                                                 "and threats: can you punish it?")
         except asyncio.CancelledError:
             pass
 
@@ -597,10 +599,11 @@ class GameManager:
         await self.emit("user_move", {"san": rec["san"], "uci": rec["uci"], "ply": rec["ply"]})
 
         async def fail(reason: str):
-            ev = await self.engine.evaluate(g.board)
+            # arrow = a good move for the student in the position they faced (model answer first)
+            good = sol[step] if step < len(sol) else (await self.engine.evaluate(board_before)).best
             les["arrow"] = None
-            if ev.best:
-                b = chess.Move.from_uci(ev.best)
+            if good:
+                b = chess.Move.from_uci(good)
                 les["arrow"] = [chess.square_name(b.from_square), chess.square_name(b.to_square)]
             g.status = "lesson_failed"
             les["message"] = reason

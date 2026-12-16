@@ -324,12 +324,21 @@ input[type=range] { width: 100%; accent-color: var(--clay); }
 
 /* ---------- responsive ---------- */
 @media (max-width: 1020px) {
-  :root { --board: min(calc(100vw - 32px), calc(100vh - 210px), 640px); }
+  :root { --board: min(calc(100vw - 24px), calc(100vh - 290px), 640px); }
   .layout { grid-template-columns: 1fr; justify-items: center; padding: 12px 12px 96px; gap: 14px; }
   .board-col { width: var(--board); }
   .board-frame { margin-left: 0; }
   .player-bar { padding: 0 2px; }
   .evalbar { display: none; }
+  .board-col .banner { margin: 0; padding: 10px 12px; }
+  .board-col .banner p:not(.task) { display: none; }
+  .board-col .banner p.task { margin-bottom: 6px; font-size: 14px; }
+  .board-col .banner .detail { margin-bottom: 8px; font-size: 13px; padding: 6px 8px; }
+  .board-col .banner .progress { margin: 4px 0 6px; }
+  .player-bar { min-height: 30px; }
+  .player-bar .avatar { width: 26px; height: 26px; font-size: 11px; }
+  .who { gap: 8px; }
+  .who > div { display: flex; gap: 8px; align-items: baseline; }
   .panel { width: 100%; max-width: 640px; height: auto; min-height: 320px; max-height: none; }
   .tab-body { max-height: 52vh; }
   .toolbar {

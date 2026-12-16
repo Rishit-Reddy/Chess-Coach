@@ -88,3 +88,10 @@ async def test_lesson_checkmate_game_engine_defends(gm):
 async def test_start_lesson_by_fuzzy_name(gm):
     assert (await gm.start_lesson("Back-rank"))["game"]["lesson"]["id"] == "back_rank"
     assert (await gm.start_lesson("K+Q"))["game"]["lesson"]["id"] == "kq_vs_k"
+
+
+async def test_failed_lesson_arrow_is_students_good_move(gm):
+    s = (await gm.start_lesson("fork", 0))["game"]
+    await gm.user_move("h2h3", s["epoch"], s["ply"])
+    les = gm.state()["game"]["lesson"]
+    assert gm.state()["game"]["status"] == "lesson_failed" and les["arrow"] == ["d5", "e7"]

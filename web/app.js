@@ -238,8 +238,9 @@ function renderBars() {
   // bars swap when the board is flipped
   const bottom = $('#barBottom'), top = $('#barTop');
   const col = $('.board-col');
-  if (youTop) { col.insertBefore(bottom, $('.board-area')); col.insertBefore(top, $('.toolbar')); }
-  else { col.insertBefore(top, $('.board-area')); col.insertBefore(bottom, $('.toolbar')); }
+  const after = $('.toolbar');
+  if (youTop) { col.insertBefore(bottom, $('.board-area')); col.insertBefore(top, after); }
+  else { col.insertBefore(top, $('.board-area')); col.insertBefore(bottom, after); }
   const miss = S.material.missing;
   const capturedBy = (side) => {  // pieces that `side` has captured
     const other = side === 'white' ? 'black' : 'white';
@@ -253,7 +254,7 @@ function renderBars() {
 
 function renderEval() {
   const bar = $('#evalbar');
-  bar.classList.toggle('hidden', !settings.showEval || !S.eval);
+  bar.classList.toggle('hidden', !settings.showEval || !S.eval || S.mode !== 'game');
   if (!S.eval) return;
   const pct = S.eval.win_pct_white;
   const fill = $('#evalfill');
@@ -646,6 +647,16 @@ document.addEventListener('keydown', (e) => {
   else if (e.key === 'n') openNewGame();
   else if (e.key === 'Escape' && viewing) leaveView();
 });
+
+// On phones the banner (lesson task, take-back prompt) sits right under the board, not below the fold.
+const narrow = window.matchMedia('(max-width: 1020px)');
+function placeBanner() {
+  const b = $('#banner');
+  if (narrow.matches) $('.board-col').insertBefore(b, $('.board-col').firstChild);
+  else $('.panel').insertBefore(b, $('.tabs'));
+}
+narrow.addEventListener('change', placeBanner);
+placeBanner();
 
 window.__cc = { get state() { return S; }, cg };  // handy for debugging and GUI tests
 loadLessons();

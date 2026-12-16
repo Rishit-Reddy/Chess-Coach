@@ -80,6 +80,13 @@ def page(browser, server):
     pg.close()
 
 
+def ready(pg):
+    """Wait until the page has rendered the server's state (not just chessground's default board)."""
+    pg.wait_for_selector("cg-board piece")
+    pg.wait_for_function("window.__cc && window.__cc.state && window.__cc.state.id !== undefined")
+    pg.wait_for_timeout(100)
+
+
 def square(pg, name, orient="white"):
     box = pg.locator("#board").bounding_box()
     f, r = ord(name[0]) - 97, int(name[1]) - 1
@@ -105,7 +112,7 @@ def drag_move(pg, a, b):
 def test_board_renders(page, server):
     post(server, "/api/new_game", {"color": "white", "level": 1})
     page.goto(server)
-    page.wait_for_selector("cg-board piece")
+    ready(page)
     assert page.locator("cg-board piece").count() == 32
     assert page.locator("#statusPill").inner_text() == "Your move"
     assert "Welcome" in page.locator("#comments").inner_text()
@@ -114,7 +121,7 @@ def test_board_renders(page, server):
 def test_tap_to_move_and_engine_reply(page, server):
     post(server, "/api/new_game", {"color": "white", "level": 1})
     page.goto(server)
-    page.wait_for_selector("cg-board piece")
+    ready(page)
     page.mouse.click(*square(page, "e2"))
     assert page.locator("cg-board square.move-dest").count() == 2  # legal-move dots
     page.mouse.click(*square(page, "e4"))
@@ -127,7 +134,7 @@ def test_tap_to_move_and_engine_reply(page, server):
 def test_drag_to_move(page, server):
     post(server, "/api/new_game", {"color": "white", "level": 1})
     page.goto(server)
-    page.wait_for_selector("cg-board piece")
+    ready(page)
     drag_move(page, "g1", "f3")
     page.wait_for_function("window.__cc.state && window.__cc.state.ply >= 1", timeout=10000)
     assert get(server, "/api/state")["game"]["moves"][0]["san"] == "Nf3"
@@ -136,7 +143,7 @@ def test_drag_to_move(page, server):
 def test_illegal_drop_snaps_back(page, server):
     post(server, "/api/new_game", {"color": "white", "level": 1})
     page.goto(server)
-    page.wait_for_selector("cg-board piece")
+    ready(page)
     drag_move(page, "e2", "e5")
     page.wait_for_timeout(400)
     assert get(server, "/api/state")["game"]["ply"] == 0
@@ -152,7 +159,7 @@ def test_play_as_black_flips_board(page, server):
 def test_hint_levels_and_arrow(page, server):
     post(server, "/api/set_position", {"fen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1", "title": "hint", "user_color": "white"})
     page.goto(server)
-    page.wait_for_selector("cg-board piece")
+    ready(page)
     for _ in range(3):
         page.click("#btnHint")
         page.wait_for_timeout(250)
@@ -165,7 +172,7 @@ def test_retry_flow_takeback(page, server):
     post(server, "/api/set_position", {"fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/3P1N2/PPP2PPP/RNBQKB1R w KQkq - 2 4",
                                        "title": "retry", "user_color": "white"})
     page.goto(server)
-    page.wait_for_selector("cg-board piece")
+    ready(page)
     click_move(page, "f3", "e5")
     page.wait_for_selector("#banner.warn", timeout=10000)
     page.click("[data-act=threat]")
@@ -179,7 +186,7 @@ def test_promotion_chooser(page, server):
     page.evaluate("localStorage.setItem('cc.settings', JSON.stringify({autoQueen: false, sound: false}))")
     post(server, "/api/set_position", {"fen": "8/4P1k1/8/8/8/8/8/4K3 w - - 0 1", "title": "promo", "user_color": "white"})
     page.reload()
-    page.wait_for_selector("cg-board piece")
+    ready(page)
     click_move(page, "e7", "e8")
     page.wait_for_selector("#promo:not(.hidden)")
     page.click("#promo button[data-r=knight]")
@@ -190,7 +197,7 @@ def test_promotion_chooser(page, server):
 def test_undo_and_flip(page, server):
     post(server, "/api/new_game", {"color": "white", "level": 1})
     page.goto(server)
-    page.wait_for_selector("cg-board piece")
+    ready(page)
     click_move(page, "d2", "d4")
     page.wait_for_function("window.__cc.state.ply === 2", timeout=10000)
     page.click("#btnUndo")
@@ -201,7 +208,7 @@ def test_undo_and_flip(page, server):
 
 def test_lesson_from_menu(page, server):
     page.goto(server)
-    page.wait_for_selector("cg-board piece")
+    ready(page)
     page.click("#btnLessons")
     page.click("#lessonMenu button[data-id=pieces]")
     page.wait_for_selector("#banner.lesson")
@@ -214,7 +221,7 @@ def test_lesson_from_menu(page, server):
 
 def test_new_game_dialog(page, server):
     page.goto(server)
-    page.wait_for_selector("cg-board piece")
+    ready(page)
     page.click("#btnNew")
     page.click("#colorSeg label:has(input[value=black])")
     page.fill("#levelRange", "0")
@@ -225,7 +232,7 @@ def test_new_game_dialog(page, server):
 def test_claude_comment_appears_live(page, server):
     post(server, "/api/new_game", {"color": "white", "opponent": "claude"})
     page.goto(server)
-    page.wait_for_selector("cg-board piece")
+    ready(page)
     click_move(page, "e2", "e4")
     page.wait_for_function("window.__cc.state.waiting_for_claude", timeout=5000)
     post(server, "/api/opponent_move", {"move": "e5", "comment": "I mirror you. Both of us now fight for the centre."})
@@ -236,7 +243,7 @@ def test_claude_comment_appears_live(page, server):
 def test_game_over_and_review(page, server):
     post(server, "/api/new_game", {"color": "white", "opponent": "claude"})
     page.goto(server)
-    page.wait_for_selector("cg-board piece")
+    ready(page)
     for u, c in (("f2f3", "e5"), ("g2g4", None)):
         st = get(server, "/api/state")["game"]
         post(server, "/api/move", {"uci": u, "epoch": st["epoch"], "ply": st["ply"]})
@@ -260,7 +267,7 @@ def test_mobile_layout(browser, server):
     pg = ctx.new_page()
     post(server, "/api/new_game", {"color": "white", "level": 1})
     pg.goto(server)
-    pg.wait_for_selector("cg-board piece")
+    ready(pg)
     board = pg.locator("#board").bounding_box()
     vw = pg.viewport_size["width"]
     assert board["width"] <= vw and board["width"] > vw * 0.85  # board fills the phone width
