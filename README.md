@@ -184,8 +184,13 @@ optional piece), `mate` (multi-move lines script the opponent's replies), `eval`
 ≥ `min_cp`), `checkmate_game` (play it out against best defence). `tests/test_lessons.py` checks every
 position is legal and that the solution actually works.
 
-## Licences
+## Licence
 
-Your code is yours. The vendored board library, [chessground](https://github.com/lichess-org/chessground),
-is GPL-3.0 (see `web/vendor/CHESSGROUND_LICENSE`). That's fine for personal, local use; keep it in mind if
-you ever distribute the app. Stockfish is GPL-3.0 and is installed separately.
+Chess Coach is free software, licensed under the **GNU General Public License v3.0 or later** (see [`LICENSE`](LICENSE)).
+You can use, study, change and share it; anything you distribute that's based on it must also be GPL-3.0
+with its source available.
+
+Third-party parts:
+- [chessground](https://github.com/lichess-org/chessground) (vendored in `web/vendor/`): GPL-3.0, see
+  `web/vendor/CHESSGROUND_LICENSE`.
+- [Stockfish](https://stockfishchess.org/): GPL-3.0, installed separately, not included in this repo.
