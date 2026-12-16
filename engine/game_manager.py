@@ -784,7 +784,7 @@ class GameManager:
         last = b.move_stack[-1] if b.move_stack else None
         check_sq = b.king(b.turn) if b.is_check() else None
         ev = g.eval
-        moves = [{"ply": r["ply"], "san": r["san"], "side": r["side"], "label": r.get("classification"),
+        moves = [{"ply": r["ply"], "no": r["move_no"], "san": r["san"], "side": r["side"], "label": r.get("classification"),
                   "symbol": r.get("symbol", ""), "mover": r["mover"]} for r in g.records]
         claude_connected = time.time() - self.last_claude_poll < 75
         s = {

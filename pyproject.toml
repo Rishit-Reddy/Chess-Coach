@@ -19,6 +19,7 @@ dev = ["pytest>=8", "pytest-asyncio>=0.24", "playwright>=1.45"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]
+markers = ["gui: browser tests (need Chromium)"]
 
 [tool.uv]
 package = false

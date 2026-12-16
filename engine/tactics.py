@@ -216,7 +216,7 @@ def tag_move(board_before: chess.Board, played_uci: str, before_pv: list[str], a
         details["missed_mate"] = f"You had a forced checkmate: {san_line(board_before, before_pv)}."
     if serious and threat and board_after.is_capture(chess.Move.from_uci(threat)):
         loss = -line_gain(board_after, after_pv, me)
-        if loss >= 2:
+        if loss >= 1:
             cap_sq = chess.Move.from_uci(threat).to_square
             victim = board_after.piece_at(cap_sq)
             name = NAMES[victim.piece_type] if victim else "piece"
@@ -256,6 +256,10 @@ def tag_move(board_before: chess.Board, played_uci: str, before_pv: list[str], a
         if piece and piece.piece_type == chess.KING and not board_before.is_castling(played) and board_before.has_castling_rights(me):
             tags.append("king_safety")
             details["king_safety"] = "Moving your king early gives up castling; castle to keep the king safe."
+        elif (piece and piece.piece_type == chess.PAWN and chess.square_file(played.from_square) in (5, 6)
+              and board_before.has_castling_rights(me) and board_before.king(me) in (chess.E1, chess.E8)):
+            tags.append("king_safety")
+            details["king_safety"] = "Moving the f- or g-pawn in front of your uncastled king opens a diagonal toward it."
         elif piece and undeveloped_minors(board_before, me) >= 2 and (
                 piece.piece_type == chess.QUEEN or piece.piece_type == chess.PAWN and chess.square_file(played.from_square) in (0, 7)):
             tags.append("development")
@@ -287,16 +291,21 @@ def hint_idea(board: chess.Board, best_uci: str | None, pv: list[str]) -> str:
         return "You can pin a piece to something more valuable behind it."
     if board.is_capture(mv) and line_gain(board, pv, board.turn) >= 1:
         return "Something can be captured for free (or for a good trade). Check every capture."
-    # are any of my pieces under attack and insufficiently defended?
     me = board.turn
-    for sq, p in board.piece_map().items():
-        if p.color == me and p.piece_type != chess.KING and board.is_attacked_by(not me, sq):
-            attackers = [board.piece_at(a) for a in board.attackers(not me, sq)]
-            cheapest = min(VALUES[a.piece_type] for a in attackers if a)
-            if not board.is_attacked_by(me, sq) or cheapest < VALUES[p.piece_type]:
-                return f"Your {NAMES[p.piece_type]} on {chess.square_name(sq)} is in danger. Keep it safe."
+    piece = board.piece_at(mv.from_square)
+    # the piece the engine wants to move is under attack and not safely defended
+    if piece and piece.piece_type != chess.KING and board.is_attacked_by(not me, mv.from_square):
+        attackers = [board.piece_at(a) for a in board.attackers(not me, mv.from_square)]
+        cheapest = min(VALUES[a.piece_type] for a in attackers if a)
+        if not board.is_attacked_by(me, mv.from_square) or cheapest < VALUES[piece.piece_type]:
+            return f"Your {NAMES[piece.piece_type]} on {chess.square_name(mv.from_square)} is in danger. Keep it safe."
     if b.is_check():
         return "A check is strong here. Look at all your checks."
-    if board.ply() < 20 and undeveloped_minors(board, me) >= 2:
-        return "Develop: bring a knight or bishop toward the centre."
+    if board.is_castling(mv):
+        return "Think about king safety: this is a good moment to castle."
+    if board.ply() < 20 and piece:
+        if piece.piece_type in (chess.KNIGHT, chess.BISHOP) and undeveloped_minors(board, me) >= 1:
+            return "Develop: bring a knight or bishop toward the centre."
+        if piece.piece_type == chess.PAWN and chess.square_file(mv.to_square) in (2, 3, 4, 5):
+            return "Claim the centre with a pawn."
     return "Ask yourself: what does my opponent want to do next, and how can I improve my worst piece?"

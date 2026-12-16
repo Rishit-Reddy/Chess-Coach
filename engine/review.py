@@ -71,9 +71,10 @@ def review_game(db: DB, game_id: int | None = None) -> dict:
         move_no = f"{b.fullmove_number}{'.' if b.turn == chess.WHITE else '...'}"
         concept = next((CONCEPTS[t] for t in m["tags"] if t in CONCEPTS), None)
         worst_out.append({
-            "ply": m["ply"], "move": f"{move_no}{m['san']}", "classification": m["classification"],
+            "ply": m["ply"], "move": f"{move_no}{m['san']}", "played_uci": m["uci"], "better_uci": m["best_uci"],
+            "classification": m["classification"],
             "better_move": m["best_san"], "better_line": m["best_line"], "eval_swing": _swing(m, user_white),
-            "win_pct_lost": m["wp_loss"], "concept": concept or "calculation", "tags": m["tags"],
+            "win_pct_lost": m["wp_loss"], "concept": concept or "move choice", "tags": m["tags"],
             "explanation": " ".join(m["details"].values()) or None, "fen": m["fen_before"],
         })
     pats = mistake_patterns(db)
