@@ -1,0 +1,14 @@
+{
+  "id": "kq_vs_k", "order": 8, "title": "King + queen vs king", "concept": "endgame checkmate",
+  "intro": "With a queen you can always force checkmate. Use the queen to shrink the king's box (a knight's move away from it), push the king to the edge, then bring your own king to help. Watch out for stalemate!",
+  "positions": [
+    {"fen": "8/8/8/4k3/8/8/8/3QK3 w - - 0 1", "task": "Checkmate the black king. Stockfish defends as well as possible.",
+     "goal": {"type": "checkmate_game"}, "solution": [],
+     "hint": "Put the queen a knight's jump away from the king to cut it off. Never leave the king with zero moves unless it's checkmate.",
+     "explain": "Well done: the box technique works every time."},
+    {"fen": "8/8/3k4/8/8/8/8/Q3K3 w - - 0 1", "task": "Checkmate again, from a new position.",
+     "goal": {"type": "checkmate_game"}, "solution": [],
+     "hint": "Shrink the box, then march your king up.",
+     "explain": "Two in a row: you've got the technique."}
+  ]
+}

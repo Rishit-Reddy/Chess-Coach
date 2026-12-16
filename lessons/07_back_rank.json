@@ -1,0 +1,47 @@
+{
+  "id": "back_rank",
+  "order": 7,
+  "title": "Back-rank mate",
+  "concept": "back-rank mate",
+  "intro": "A king stuck on the back rank behind its own pawns can be checkmated by a rook or queen on that rank.",
+  "positions": [
+    {
+      "fen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+      "task": "Checkmate in one.",
+      "goal": {
+        "type": "mate"
+      },
+      "solution": [
+        "d1d8"
+      ],
+      "hint": "The king's own pawns are its prison bars.",
+      "explain": "Rd8#. The pawns on f7, g7 and h7 take away the king's escape squares."
+    },
+    {
+      "fen": "2r3k1/5ppp/8/8/8/8/5PPP/2R1R1K1 w - - 0 1",
+      "task": "Checkmate in one. Black's rook guards the back rank. Or does it?",
+      "goal": {
+        "type": "mate"
+      },
+      "solution": [
+        "c1c8"
+      ],
+      "hint": "You have two rooks; Black has one. Capture!",
+      "explain": "Rxc8# removes the only defender of the back rank."
+    },
+    {
+      "fen": "r5k1/5ppp/8/8/8/8/4RPPP/4R1K1 w - - 0 1",
+      "task": "Checkmate in two moves. Black's rook guards the back rank, but only once.",
+      "goal": {
+        "type": "mate"
+      },
+      "solution": [
+        "e2e8",
+        "a8e8",
+        "e1e8"
+      ],
+      "hint": "You have two rooks on the e-file. Give the first one away on e8.",
+      "explain": "Re8+ Rxe8 Rxe8#. Black's only defender was overloaded: it could take one rook, but not both."
+    }
+  ]
+}

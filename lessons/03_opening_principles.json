@@ -1,0 +1,18 @@
+{
+  "id": "opening_principles", "order": 3, "title": "The 3 opening principles", "concept": "development",
+  "intro": "In the opening: 1) control the centre with pawns, 2) develop your knights and bishops, 3) castle to keep your king safe.",
+  "positions": [
+    {"fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", "task": "Principle 1: control the centre. Make a good first move.",
+     "goal": {"type": "accept", "moves": ["e2e4", "d2d4", "c2c4", "g1f3", "b1c3"]}, "solution": ["e2e4"],
+     "hint": "The four centre squares are d4, e4, d5 and e5. Put a pawn on one of them.",
+     "explain": "Centre pawns give your pieces room and take space from your opponent."},
+    {"fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2", "task": "Principle 2: develop. Bring a knight or bishop into the game.",
+     "goal": {"type": "accept", "moves": ["g1f3", "b1c3", "f1c4", "f1b5"]}, "solution": ["g1f3"],
+     "hint": "Knights before bishops is a good rule of thumb. Nf3 also attacks the e5 pawn.",
+     "explain": "Every move in the opening should bring a new piece into play."},
+    {"fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4", "task": "Principle 3: king safety. Castle!",
+     "goal": {"type": "accept", "moves": ["e1g1"]}, "solution": ["e1g1"],
+     "hint": "Drag your king two squares toward the rook.",
+     "explain": "Castling tucks your king behind pawns and brings your rook toward the centre, all in one move."}
+  ]
+}

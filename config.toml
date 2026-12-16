@@ -1,0 +1,60 @@
+# chess-coach configuration. Every value can be changed without touching code.
+
+[server]
+host = "127.0.0.1"          # local only, never exposed to the network
+port = 8765
+db_path = "data/chess_coach.sqlite3"
+
+[engine]
+path = ""                   # empty = auto-detect (STOCKFISH_PATH env var, PATH, common locations)
+threads = 1
+hash_mb = 32
+analysis_depth = 12         # fixed depth -> repeatable classification
+analysis_time_cap = 1.0     # seconds; hard cap per analysis
+move_time = 0.3             # seconds per opponent move (Stockfish skill levels 3-20)
+reply_delay_ms = 350        # small pause so the opponent's reply doesn't feel robotic
+
+[classification]
+# "winprob" (recommended): judge a move by how much it lowers your chance of winning.
+# "cp": judge by raw centipawn loss, using the cp_* thresholds below.
+method = "winprob"
+cp_best = 10
+cp_good = 50
+cp_inaccuracy = 100
+cp_mistake = 250            # anything above is a blunder
+wp_best = 2.0               # win-percentage points lost
+wp_good = 6.0
+wp_inaccuracy = 12.0
+wp_mistake = 22.0           # anything above is a blunder
+eval_clamp_cp = 1000        # evals beyond +/-10 pawns are treated as "completely winning"
+
+[coaching]
+retry_on = ["mistake", "blunder"]   # pause the game and let you find the problem
+retry_enabled = true
+max_retries_per_game = 99
+
+# Beginner opponent levels. skill_level 0-2 use these; 3-20 use Stockfish's own "Skill Level".
+# The engine looks at its top `multipv` moves and picks one at random, weighted toward the
+# better ones (temperature in centipawns). With probability `blunder_rate` it plays a random
+# legal move instead (never one that allows mate in one).
+[levels.0]
+name = "Newcomer"
+multipv = 8
+temperature_cp = 160
+blunder_rate = 0.22
+
+[levels.1]
+name = "Beginner"
+multipv = 6
+temperature_cp = 90
+blunder_rate = 0.10
+
+[levels.2]
+name = "Casual"
+multipv = 4
+temperature_cp = 40
+blunder_rate = 0.04
+
+[puzzles]
+intervals_days = [1, 3, 7, 14, 30]   # Leitner boxes for practising your own mistakes
+from_classes = ["mistake", "blunder"]

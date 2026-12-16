@@ -1,0 +1,24 @@
+{
+  "id": "pieces", "order": 1, "title": "How the pieces move", "concept": "piece movement",
+  "intro": "Every piece moves its own way. In each position, capture the black pawn with the piece named in the task.",
+  "positions": [
+    {"fen": "7k/8/8/3p4/8/8/3R4/4K3 w - - 0 1", "task": "The rook moves in straight lines: up, down, left, right. Capture the pawn with your rook.",
+     "goal": {"type": "capture", "target": "d5", "piece": "r"}, "solution": ["d2d5"],
+     "hint": "The rook and the pawn are on the same file (column).", "explain": "Rooks slide along ranks and files as far as they like, until something blocks them."},
+    {"fen": "7k/8/8/5p2/8/3B4/8/4K3 w - - 0 1", "task": "The bishop moves diagonally. Capture the pawn with your bishop.",
+     "goal": {"type": "capture", "target": "f5", "piece": "b"}, "solution": ["d3f5"],
+     "hint": "Follow the diagonal up and to the right.", "explain": "A bishop always stays on squares of one colour, because it only moves diagonally."},
+    {"fen": "7k/8/8/4p3/8/5N2/8/4K3 w - - 0 1", "task": "The knight jumps in an L-shape: two squares one way, then one square sideways. Capture the pawn with your knight.",
+     "goal": {"type": "capture", "target": "e5", "piece": "n"}, "solution": ["f3e5"],
+     "hint": "Two squares up, one square left.", "explain": "The knight is the only piece that can jump over other pieces."},
+    {"fen": "7k/8/8/8/p7/8/8/3QK3 w - - 0 1", "task": "The queen moves like a rook and a bishop combined. Capture the pawn with your queen.",
+     "goal": {"type": "capture", "target": "a4", "piece": "q"}, "solution": ["d1a4"],
+     "hint": "The pawn is on the queen's diagonal.", "explain": "The queen is your most powerful piece (worth about 9 pawns). Don't lose it!"},
+    {"fen": "7k/8/8/8/8/8/4p3/4K3 w - - 0 1", "task": "The king moves one square in any direction. Capture the pawn with your king.",
+     "goal": {"type": "capture", "target": "e2", "piece": "k"}, "solution": ["e1e2"],
+     "hint": "The pawn is right next to your king.", "explain": "The king can capture too, as long as the piece it takes is not protected."},
+    {"fen": "7k/8/8/8/3p4/4P3/8/4K3 w - - 0 1", "task": "Pawns move straight forward but capture diagonally. Capture the black pawn with your pawn.",
+     "goal": {"type": "capture", "target": "d4", "piece": "p"}, "solution": ["e3d4"],
+     "hint": "A pawn captures one square diagonally forward.", "explain": "Pawns are the only pieces that capture differently from how they move."}
+  ]
+}

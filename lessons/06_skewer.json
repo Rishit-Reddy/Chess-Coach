@@ -1,0 +1,35 @@
+{
+  "id": "skewer",
+  "order": 6,
+  "title": "The skewer",
+  "concept": "skewer",
+  "intro": "A skewer is a pin in reverse: attack the valuable piece (often the king) first. When it moves away, you capture the piece behind it.",
+  "positions": [
+    {
+      "fen": "8/8/2k3r1/8/8/8/8/R4K2 w - - 0 1",
+      "task": "Skewer the king and the rook.",
+      "goal": {
+        "type": "eval",
+        "min_cp": 300
+      },
+      "solution": [
+        "a1a6"
+      ],
+      "hint": "Check the king along the 6th rank. What's behind it?",
+      "explain": "Ra6+ checks the king. It must step off the rank, and Rxg6 wins the rook."
+    },
+    {
+      "fen": "q7/8/8/3k4/8/8/PP5K/3B4 w - - 0 1",
+      "task": "Skewer the king and the queen with your bishop.",
+      "goal": {
+        "type": "eval",
+        "min_cp": 300
+      },
+      "solution": [
+        "d1f3"
+      ],
+      "hint": "The king and the queen are on the same long diagonal.",
+      "explain": "Bf3+ checks the king. When it steps aside, Bxa8 wins the queen."
+    }
+  ]
+}

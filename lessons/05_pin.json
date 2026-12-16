@@ -1,0 +1,37 @@
+{
+  "id": "pin",
+  "order": 5,
+  "title": "The pin",
+  "concept": "pin",
+  "intro": "A pin attacks a piece that can't move (or shouldn't), because a more valuable piece stands behind it on the same line.",
+  "positions": [
+    {
+      "fen": "4k3/6pp/4q3/8/8/8/6PP/2BR1K2 w - - 0 1",
+      "task": "Pin the queen to the king and win it.",
+      "goal": {
+        "type": "eval",
+        "min_cp": 300
+      },
+      "solution": [
+        "d1e1"
+      ],
+      "hint": "The queen and the king are on the same file (column).",
+      "explain": "Re1 pins the queen: it can't leave the e-file without exposing the king, so it will be lost for a rook."
+    },
+    {
+      "fen": "4k3/8/2n5/1B6/3P4/8/8/4K3 w - - 0 1",
+      "task": "The knight on c6 is pinned to its king. Attack it with a pawn!",
+      "goal": {
+        "type": "accept",
+        "moves": [
+          "d4d5"
+        ]
+      },
+      "solution": [
+        "d4d5"
+      ],
+      "hint": "A pinned piece can't run away. Hit it with something cheap.",
+      "explain": "d5 attacks the pinned knight. It can't move without exposing the king, so it will be lost."
+    }
+  ]
+}

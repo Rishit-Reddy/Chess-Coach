@@ -1,0 +1,14 @@
+{
+  "id": "kr_vs_k", "order": 9, "title": "King + rook vs king", "concept": "endgame checkmate",
+  "intro": "A rook can't do it alone: the kings face each other (opposition), and the rook checks along the edge. Cut the king off with the rook, push it back one rank at a time.",
+  "positions": [
+    {"fen": "8/8/8/4k3/8/8/8/R3K3 w - - 0 1", "task": "Checkmate the black king with king and rook.",
+     "goal": {"type": "checkmate_game"}, "solution": [],
+     "hint": "Use the rook as a wall. Bring your king up to face the enemy king, then check.",
+     "explain": "Excellent! K+R vs K is the most important basic mate."},
+    {"fen": "8/8/8/8/3k4/8/8/K6R w - - 0 1", "task": "Again, from a different position.",
+     "goal": {"type": "checkmate_game"}, "solution": [],
+     "hint": "First cut the king off with the rook along a rank or file.",
+     "explain": "You've mastered the rook mate."}
+  ]
+}

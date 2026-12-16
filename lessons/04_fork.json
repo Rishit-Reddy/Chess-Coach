@@ -1,0 +1,35 @@
+{
+  "id": "fork",
+  "order": 4,
+  "title": "The fork",
+  "concept": "fork",
+  "intro": "A fork is one piece attacking two (or more) enemy pieces at once. Your opponent can only save one.",
+  "positions": [
+    {
+      "fen": "2q3k1/5ppp/8/3N4/8/8/5PPP/6K1 w - - 0 1",
+      "task": "Find the knight fork that wins the queen.",
+      "goal": {
+        "type": "eval",
+        "min_cp": 300
+      },
+      "solution": [
+        "d5e7"
+      ],
+      "hint": "Find a square where your knight checks the king and also attacks the queen.",
+      "explain": "Ne7+ attacks the king and the queen at the same time. The king must move, then you take the queen."
+    },
+    {
+      "fen": "4k3/7p/8/2n1r3/8/3P4/5PPP/R5K1 w - - 0 1",
+      "task": "Even a pawn can fork. Win a piece.",
+      "goal": {
+        "type": "eval",
+        "min_cp": 200
+      },
+      "solution": [
+        "d3d4"
+      ],
+      "hint": "A pawn attacks the two squares diagonally in front of it.",
+      "explain": "d4 attacks the knight and the rook. Black can save only one of them."
+    }
+  ]
+}
