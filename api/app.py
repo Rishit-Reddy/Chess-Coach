@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import time
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -134,7 +135,7 @@ def create_app(cfg: Config | None = None) -> FastAPI:
 
     @app.get("/api/health")
     async def health():
-        return {"ok": app.state.gm is not None, "engine": getattr(app.state, "engine", None) and app.state.engine.path,
+        return {"ok": app.state.gm is not None, "pid": os.getpid(), "engine": getattr(app.state, "engine", None) and app.state.engine.path,
                 "error": app.state.engine_error, "time": time.time()}
 
     # ---------------- game ----------------

@@ -1,0 +1,6 @@
+{
+  "permissions": {
+    "allow": ["mcp__chess-coach"]
+  },
+  "enabledMcpjsonServers": ["chess-coach"]
+}
